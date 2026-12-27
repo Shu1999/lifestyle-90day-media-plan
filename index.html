@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生活風格自媒體｜90 天成長突破企劃看板</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">90</div>
+        <div>
+          <div class="brand-title">生活風格自媒體</div>
+          <div class="brand-sub">90 天突破停滯企劃</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="主導覽">
+        <button class="nav-item active" data-tab="overview">
+          <span class="nav-icon">◈</span>
+          <span>總覽儀表板</span>
+        </button>
+        <button class="nav-item" data-tab="calendar">
+          <span class="nav-icon">◫</span>
+          <span>90 天內容日曆</span>
+          <span class="nav-badge" id="navDoneBadge">0/90</span>
+        </button>
+        <button class="nav-item" data-tab="strategy">
+          <span class="nav-icon">◎</span>
+          <span>突破停滯策略</span>
+        </button>
+        <button class="nav-item" data-tab="library">
+          <span class="nav-icon">✦</span>
+          <span>爆款鉤子與模板</span>
+        </button>
+        <button class="nav-item" data-tab="kpi">
+          <span class="nav-icon">▤</span>
+          <span>KPI 與週復盤</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-progress">
+        <div class="sp-row">
+          <span>整體完成度</span>
+          <strong id="sidebarPct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebarBar" style="width: 0%"></div>
+        </div>
+        <div class="sp-meta" id="sidebarHours">總計規劃 — 小時</div>
+      </div>
+
+      <div class="sidebar-actions">
+        <a href="website.html" class="btn btn-secondary btn-sm" style="text-decoration:none; grid-column:span 2;">◈ 企劃展示網站</a>
+        <a href="presentation.html" class="btn btn-secondary btn-sm" style="text-decoration:none; grid-column:span 2;">▶ 提案簡報模式</a>
+        <button class="btn btn-secondary btn-sm" id="btnExportCsv" title="匯出 CSV 表格">匯出 CSV</button>
+        <button class="btn btn-secondary btn-sm" id="btnExportJson" title="備份所有進度">備份 JSON</button>
+        <label class="btn btn-ghost btn-sm file-btn" title="還原 JSON 備份">
+          匯入 JSON
+          <input type="file" id="inputImportJson" accept=".json" hidden />
+        </label>
+        <button class="btn btn-ghost btn-sm text-danger" id="btnResetAll">重置資料</button>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Bar -->
+    <div class="mobile-header">
+      <button class="icon-btn" id="btnToggleMenu" aria-label="展開選單">☰</button>
+      <div class="mobile-title">90 天自媒體企劃看板</div>
+      <div class="mobile-pct" id="mobilePct">0%</div>
+    </div>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Content -->
+    <main class="main" id="mainContent">
+      <!-- Top Context Header -->
+      <header class="page-header">
+        <div>
+          <p class="eyebrow" id="pageEyebrow">DAY 1 – DAY 90・彈性排程專案</p>
+          <h1 class="page-title" id="pageTitle">總覽儀表板</h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary" id="btnQuickJump">跳至下個待辦日</button>
+          <button class="btn btn-primary" id="btnAddDay">+ 新增內容任務</button>
+        </div>
+      </header>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section class="tab-panel active" id="tab-overview">
+        <div id="overviewContainer"></div>
+      </section>
+
+      <!-- TAB 2: 90-DAY CALENDAR -->
+      <section class="tab-panel" id="tab-calendar">
+        <div class="filter-bar card">
+          <div class="filter-row">
+            <input type="search" id="filterSearch" class="input search-input" placeholder="搜尋標題、鉤子、關鍵字或負責人…" />
+            <select id="filterPhase" class="select">
+              <option value="all">全部階段（Day 1–90）</option>
+              <option value="1">Phase 1｜診斷重塑（D1–30）</option>
+              <option value="2">Phase 2｜爆款放量（D31–60）</option>
+              <option value="3">Phase 3｜沉澱變現（D61–90）</option>
+            </select>
+            <select id="filterPillar" class="select">
+              <option value="all">全部內容支柱</option>
+              <option value="food">美食料理</option>
+              <option value="travel">旅遊住宿</option>
+              <option value="style">穿搭好物</option>
+              <option value="wellness">健康自律</option>
+              <option value="strategy">策略復盤</option>
+            </select>
+            <select id="filterPlatform" class="select">
+              <option value="all">全部平台</option>
+              <option value="IG">Instagram</option>
+              <option value="Threads">Threads</option>
+              <option value="YT">YouTube</option>
+              <option value="TikTok">TikTok</option>
+              <option value="XHS">小紅書</option>
+            </select>
+            <select id="filterFunnel" class="select">
+              <option value="all">全部漏斗層級</option>
+              <option value="TOFU">TOFU 破圈觸及</option>
+              <option value="MOFU">MOFU 價值收藏</option>
+              <option value="BOFU">BOFU 信任轉化</option>
+            </select>
+            <select id="filterStatus" class="select">
+              <option value="all">全部狀態</option>
+              <option value="todo">待企劃</option>
+              <option value="in_prog">製作中</option>
+              <option value="scheduled">待發布</option>
+              <option value="done">已發布</option>
+            </select>
+          </div>
+          <div class="filter-bottom">
+            <div class="filter-summary" id="filterSummary">顯示 90 筆任務</div>
+            <div class="filter-controls">
+              <button class="btn btn-ghost btn-sm" id="btnClearFilters">清除篩選</button>
+              <div class="view-switch" role="group" aria-label="檢視模式">
+                <button class="view-btn active" data-view="grid">格狀日曆</button>
+                <button class="view-btn" data-view="list">清單排程</button>
+                <button class="view-btn" data-view="kanban">進度看板</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="calendarViewContainer"></div>
+      </section>
+
+      <!-- TAB 3: STRATEGY -->
+      <section class="tab-panel" id="tab-strategy">
+        <div id="strategyContainer"></div>
+      </section>
+
+      <!-- TAB 4: HOOKS & TEMPLATES -->
+      <section class="tab-panel" id="tab-library">
+        <div id="libraryContainer"></div>
+      </section>
+
+      <!-- TAB 5: KPI & WEEKLY REVIEW -->
+      <section class="tab-panel" id="tab-kpi">
+        <div id="kpiContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Slide-over Drawer for Day Detail / Edit -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="detailDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-nav">
+        <button class="icon-btn" id="drawerPrev" title="上一天 (←)">‹</button>
+        <span class="drawer-day-tag" id="drawerDayTag">DAY 1</span>
+        <button class="icon-btn" id="drawerNext" title="下一天 (→)">›</button>
+      </div>
+      <div class="drawer-header-actions">
+        <button class="btn btn-ghost btn-sm text-danger" id="drawerDeleteBtn">刪除</button>
+        <button class="icon-btn" id="drawerClose" title="關閉 (Esc)">✕</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer">
+      <span class="saved-indicator" id="savedIndicator">已自動儲存於本機瀏覽器</span>
+      <button class="btn btn-primary" id="drawerSaveClose">完成並關閉</button>
+    </div>
+  </aside>
+
+  <!-- Modal for Add Custom Task / AB Test -->
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal" id="genericModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-header">
+      <h3 id="modalTitle">新增內容任務</h3>
+      <button class="icon-btn" id="modalClose">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="data.js"></script>
+  <script src="calendar-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

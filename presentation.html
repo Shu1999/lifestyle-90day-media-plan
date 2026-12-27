@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生活風格自媒體｜90 天企劃提案簡報</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --warm: #F2EBE0;
+      --ink: #1F1D1A;
+      --ink-2: #575047;
+      --ink-3: #8D8377;
+      --border: #E2D9C9;
+      --accent: #C85A3A;
+      --accent-soft: #FBECE7;
+      --sage: #4E6E58;
+      --sage-soft: #E8F0EA;
+      --slate: #426278;
+      --slate-soft: #E7EFF4;
+      --ochre: #B8862E;
+      --ochre-soft: #F8F0DF;
+      --plum: #7A536C;
+      --plum-soft: #F3EAF0;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #1A1815;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Stage */
+    .stage {
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 20px 68px;
+    }
+
+    .deck {
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 88px);
+      position: relative;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.52);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 46px 56px 50px;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .slide.active { display: flex; animation: slideIn 0.25s ease; }
+
+    @keyframes slideIn {
+      from { opacity: 0.25; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .slide-dark {
+      background: linear-gradient(135deg, #211E1A 0%, #3A3029 100%);
+      color: #FAF7F2;
+    }
+
+    /* Header / Footer inside each slide */
+    .s-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .slide-dark .s-kicker { color: #F0B6A0; }
+
+    .s-title {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 2.7vw, 36px);
+      font-weight: 700;
+      line-height: 1.22;
+      margin: 0 0 8px;
+    }
+    .s-sub {
+      font-size: clamp(13px, 1.25vw, 16px);
+      color: var(--ink-2);
+      margin: 0 0 24px;
+    }
+    .slide-dark .s-sub { color: rgba(250, 247, 242, 0.78); }
+
+    .s-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+
+    .s-foot {
+      position: absolute;
+      bottom: 16px;
+      left: 56px;
+      right: 56px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-3);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+    .slide-dark .s-foot { border-color: rgba(255,255,255,0.14); color: rgba(250,247,242,0.55); }
+
+    /* Grids & Cards */
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .g5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 18px 20px;
+    }
+    .card h4 { margin: 0 0 7px; font-size: clamp(13.5px, 1.25vw, 16px); }
+    .card p { margin: 0; font-size: clamp(12px, 1.05vw, 13.5px); color: var(--ink-2); line-height: 1.55; }
+    .card ul { margin: 8px 0 0; padding-left: 17px; font-size: clamp(11.5px, 1vw, 13px); color: var(--ink-2); line-height: 1.55; }
+    .card ul li { margin-bottom: 5px; }
+
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+
+    .big-num {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.2vw, 44px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--accent);
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: clamp(11px, 0.98vw, 13px);
+    }
+    th {
+      background: var(--warm);
+      text-align: left;
+      padding: 9px 12px;
+      font-weight: 700;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-2);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Cover Layout */
+    .cover-wrap {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .cover-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4vw, 54px);
+      line-height: 1.2;
+      margin: 0 0 18px;
+    }
+    .cover-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 99px;
+      background: rgba(200,90,58,0.28);
+      border: 1px solid rgba(240,182,160,0.35);
+      color: #F7D1C2;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+    }
+    .cover-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .cover-stat {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .cover-stat strong { display: block; font-family: var(--font-serif); font-size: clamp(24px, 2.6vw, 34px); color: #fff; }
+    .cover-stat span { font-size: 12px; color: rgba(250,247,242,0.7); }
+
+    /* Controls Bar */
+    .controls {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: #141210;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #FAF7F2;
+      z-index: 40;
+      font-size: 13px;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 8px; }
+    .c-btn {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #FAF7F2;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .c-btn:hover { background: var(--accent); border-color: var(--accent); }
+    .progress-bar-top {
+      position: fixed;
+      bottom: 54px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255,255,255,0.1);
+      z-index: 41;
+    }
+    .progress-bar-top > div {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    /* Overview Grid Modal */
+    .overview-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 14, 12, 0.94);
+      z-index: 80;
+      padding: 36px;
+      overflow-y: auto;
+    }
+    .overview-modal.open { display: block; }
+    .ov-grid {
+      max-width: 1240px;
+      margin: 20px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .ov-item {
+      background: #2A2622;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 14px;
+      color: #FAF7F2;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .ov-item:hover, .ov-item.current { border-color: var(--accent); transform: translateY(-2px); }
+
+    /* Print to PDF (1 slide per landscape page) */
+    @page { size: landscape; margin: 0; }
+    @media print {
+      html, body { height: auto; overflow: visible; background: #fff; }
+      .stage { display: block; padding: 0; height: auto; }
+      .deck { max-width: none; max-height: none; aspect-ratio: auto; box-shadow: none; border-radius: 0; overflow: visible; }
+      .slide {
+        display: flex !important;
+        position: relative !important;
+        width: 100vw;
+        height: 100vh;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .controls, .progress-bar-top, .overview-modal { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="deck" id="deck">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide slide-dark active" data-title="封面：90 天成長突破企劃">
+        <div class="cover-wrap">
+          <div>
+            <span class="cover-badge">CREATOR STRATEGY DECK・2027 EDITION</span>
+            <h1 class="cover-title">生活風格自媒體<br />90 天成長突破企劃</h1>
+            <p class="s-sub" style="font-size:clamp(15px,1.4vw,19px); max-width:560px;">
+              從成長停滯到高觸及、高收藏與可複製變現：<br />美食・旅遊・穿搭・健康｜全職／團隊多平台運作藍圖
+            </p>
+            <div style="margin-top:26px; display:flex; gap:10px; flex-wrap:wrap; font-size:12.5px; color:rgba(250,247,242,0.75);">
+              <span>◆ 彈性 Day 1 – Day 90</span>
+              <span>◆ 5 平台矩陣</span>
+              <span>◆ 4 檔固定 IP</span>
+              <span>◆ 13 週數據迭代</span>
+            </div>
+          </div>
+          <div class="cover-stats">
+            <div class="cover-stat"><strong>90 天</strong><span>完整逐日選題腳本</span></div>
+            <div class="cover-stat"><strong>5 平台</strong><span>一魚多吃原生分發</span></div>
+            <div class="cover-stat"><strong>391 h</strong><span>全季團隊規劃工時</span></div>
+            <div class="cover-stat"><strong>5x</strong><span>目標單月總觸及成長</span></div>
+          </div>
+        </div>
+        <div class="s-foot"><span>生活風格自媒體｜90 天企劃提案簡報</span><span>01 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 2: CHALLENGE & OBJECTIVE -->
+      <section class="slide" data-title="專案背景與 90 天核心目標">
+        <div class="s-kicker">01 / CONTEXT &amp; OBJECTIVE</div>
+        <h2 class="s-title">突破停滯期的關鍵：從「拚更新」轉向「建系統」</h2>
+        <p class="s-sub">我們已有基礎帳號與全職團隊產能，未來 90 天要解決的是流量天花板與選題轉換效率。</p>
+        <div class="s-body">
+          <div class="g2" style="align-items:stretch;">
+            <div class="card" style="border-top:4px solid var(--ink-3);">
+              <span class="pill" style="background:var(--warm); color:var(--ink-2);">目前痛點（停滯期）</span>
+              <h4 style="margin-bottom:10px;">為什麼投入大量時間卻沒成長？</h4>
+              <ul>
+                <li>選題偏向個人日記（去了哪／吃了什麼），缺乏陌生觀眾點開的「利他理由」。</li>
+                <li>前 3 秒開場緩慢、封面視覺缺乏識別，導致短影音留存率停留在 42% 上下。</li>
+                <li>單次拍攝僅服務單一平台，缺乏跨平台改寫與常青搜尋流量累積。</li>
+                <li>無固定 IP 欄目，團隊每週重頭發想選題、難以穩定複製爆款結構。</li>
+              </ul>
+            </div>
+            <div class="card" style="border-top:4px solid var(--accent); background:#FFFDFB;">
+              <span class="pill" style="background:var(--accent-soft); color:var(--accent);">90 天北極星目標</span>
+              <h4 style="margin-bottom:10px;">三大核心成果指標</h4>
+              <div class="g2" style="gap:12px; margin-top:12px;">
+                <div style="background:var(--bg); padding:13px; border-radius:10px;">
+                  <div class="big-num">60萬</div>
+                  <div style="font-size:12px; color:var(--ink-2);">單月總觸及（基準 12萬 → 5x）</div>
+                </div>
+                <div style="background:var(--bg); padding:13px; border-radius:10px;">
+                  <div class="big-num" style="color:var(--sage);">4.8%</div>
+                  <div style="font-size:12px; color:var(--ink-2);">平均貼文互動率（基準 2.1%）</div>
+                </div>
+                <div style="background:var(--bg); padding:13px; border-radius:10px;">
+                  <div class="big-num" style="color:var(--slate);">+9,000</div>
+                  <div style="font-size:12px; color:var(--ink-2);">90 天累計淨新增追蹤數</div>
+                </div>
+                <div style="background:var(--bg); padding:13px; border-radius:10px;">
+                  <div class="big-num" style="color:var(--ochre);">10 件</div>
+                  <div style="font-size:12px; color:var(--ink-2);">有效品牌合作／商案洽詢</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>專案背景與目標</span><span>02 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 3: 12-POINT DIAGNOSIS -->
+      <section class="slide" data-title="帳號停滯 12 項診斷框架">
+        <div class="s-kicker">02 / ACCOUNT DIAGNOSIS</div>
+        <h2 class="s-title">帳號停滯 12 項體檢框架（Week 1 優先落地）</h2>
+        <p class="s-sub">在開始拍新片前，先用六大構面定位「漏水洞」，止住無效曝光與低轉粉。</p>
+        <div class="s-body">
+          <div class="g3">
+            <div class="card">
+              <span class="pill" style="background:var(--accent-soft); color:var(--accent);">1. 定位與門面</span>
+              <h4>3 秒看懂你是誰</h4>
+              <p>重寫 Bio 三行公式（身分＋痛點價值＋代表欄目）；IG 置頂 3 格涵蓋爆款、自我介紹與高收藏總攻略。</p>
+            </div>
+            <div class="card">
+              <span class="pill" style="background:var(--slate-soft); color:var(--slate);">2. 選題與痛點</span>
+              <h4>盤點 Top 5 / Bottom 5</h4>
+              <p>把自嗨紀錄改成「幫你避雷／省錢／變美／省時」，淘汰連續 3 次低於基準線的無效題型。</p>
+            </div>
+            <div class="card">
+              <span class="pill" style="background:var(--ochre-soft); color:var(--ochre);">3. 前 3 秒鉤子</span>
+              <h4>留存率衝破 55%</h4>
+              <p>刪除寒暄開場，改用數字實測、反差勸退、結果先行搭配高對比動態大字幕。</p>
+            </div>
+            <div class="card">
+              <span class="pill" style="background:var(--plum-soft); color:var(--plum);">4. 視覺與節奏</span>
+              <h4>每 2–3 秒畫面變化</h4>
+              <p>制定 2 套固定封面模板（字數 ≤ 10 字）；A-roll 口播與 B-roll 特寫交錯剪輯消除停頓。</p>
+            </div>
+            <div class="card">
+              <span class="pill" style="background:var(--sage-soft); color:var(--sage);">5. 互動與收藏</span>
+              <h4>截圖卡＋低門檻 CTA</h4>
+              <p>結尾放一頁式整理表拉高收藏率，搭配二選一提問或「留言關鍵字領地圖」放大留言推播。</p>
+            </div>
+            <div class="card">
+              <span class="pill" style="background:var(--warm); color:var(--ink);">6. 分發與發布黃金期</span>
+              <h4>無浮水印＋1 小時值班</h4>
+              <p>依平台原生語氣改寫不直接搬運；發布後前 60 分鐘提問式回覆留言並同步限動導流。</p>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>診斷檢核（可於互動看板逐項打勾追蹤）</span><span>03 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 4: STRATEGIC ENGINES -->
+      <section class="slide" data-title="破局戰略：三大成長引擎">
+        <div class="s-kicker">03 / CORE STRATEGY</div>
+        <h2 class="s-title">三大成長引擎：從選題測試到長尾商業資產</h2>
+        <p class="s-sub">用「低成本試錯 → 系統化放大 → 信任變現」形成正向飛輪。</p>
+        <div class="s-body">
+          <div class="g3" style="align-items:stretch;">
+            <div class="card" style="border-top:5px solid var(--accent); display:flex; flex-direction:column;">
+              <div class="big-num" style="margin-bottom:8px;">01</div>
+              <h4>Threads 測題 × 短影音放量</h4>
+              <p>先在 Threads 低成本丟出生活痛點、觀點爭議與咖啡廳／穿搭提問；把留言熱度最高的議題直接擴寫成 Reels 與 Shorts。</p>
+              <div style="margin-top:auto; padding-top:12px; font-size:12px; font-weight:700; color:var(--accent);">結果：大幅降低拍完沒人看的試錯成本</div>
+            </div>
+            <div class="card" style="border-top:5px solid var(--slate); display:flex; flex-direction:column;">
+              <div class="big-num" style="color:var(--slate); margin-bottom:8px;">02</div>
+              <h4>4 檔固定 IP 系列化運作</h4>
+              <p>用編號 EP.1、EP.2 培養觀眾追更預期，讓演算法識別帳號垂直度，也讓品牌方一眼看懂合作欄目價值。</p>
+              <div style="margin-top:auto; padding-top:12px; font-size:12px; font-weight:700; color:var(--slate);">結果：建立可複製的爆款 SOP 與回訪率</div>
+            </div>
+            <div class="card" style="border-top:5px solid var(--sage); display:flex; flex-direction:column;">
+              <div class="big-num" style="color:var(--sage); margin-bottom:8px;">03</div>
+              <h4>私域清單沉澱 × 商案樣板</h4>
+              <p>用「60+ 點位美食旅遊總地圖」「一週採買清單」轉換留言與私訊，並於 Phase 3 打造 3 類標竿級非硬銷合作樣板。</p>
+              <div style="margin-top:auto; padding-top:12px; font-size:12px; font-weight:700; color:var(--sage);">結果：流量不只路過，能沉澱成營收資產</div>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>三大成長引擎飛輪</span><span>04 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 5: CONTENT PILLARS -->
+      <section class="slide" data-title="五大內容支柱與配比">
+        <div class="s-kicker">04 / CONTENT PILLARS</div>
+        <h2 class="s-title">五大內容支柱配比：生活美學與高實用價值兼顧</h2>
+        <p class="s-sub">90 天逐日排程涵蓋 4 大生活領域＋1 條策略復盤主線，避免過度單一或失焦。</p>
+        <div class="s-body">
+          <div class="g2" style="align-items:center;">
+            <div style="display:flex; justify-content:center; align-items:center;">
+              <svg width="310" height="310" viewBox="0 0 220 220">
+                <!-- Donut Segments: Total 90 -->
+                <!-- food 22 (24.4%), travel 17 (18.9%), style 18 (20%), wellness 14 (15.6%), strategy 19 (21.1%) -->
+                <circle cx="110" cy="110" r="78" fill="none" stroke="#C85A3A" stroke-width="30" stroke-dasharray="119.7 370.4" stroke-dashoffset="0" transform="rotate(-90 110 110)"/>
+                <circle cx="110" cy="110" r="78" fill="none" stroke="#426278" stroke-width="30" stroke-dasharray="92.5 397.6" stroke-dashoffset="-119.7" transform="rotate(-90 110 110)"/>
+                <circle cx="110" cy="110" r="78" fill="none" stroke="#7A536C" stroke-width="30" stroke-dasharray="98.0 392.1" stroke-dashoffset="-212.2" transform="rotate(-90 110 110)"/>
+                <circle cx="110" cy="110" r="78" fill="none" stroke="#4E6E58" stroke-width="30" stroke-dasharray="76.2 413.9" stroke-dashoffset="-310.2" transform="rotate(-90 110 110)"/>
+                <circle cx="110" cy="110" r="78" fill="none" stroke="#B8862E" stroke-width="30" stroke-dasharray="103.6 386.5" stroke-dashoffset="-386.4" transform="rotate(-90 110 110)"/>
+                <text x="110" y="106" text-anchor="middle" font-family="Noto Serif TC, serif" font-size="26" font-weight="700" fill="#1F1D1A">90 篇</text>
+                <text x="110" y="128" text-anchor="middle" font-size="11" fill="#8D8377">完整 13 週排程</text>
+              </svg>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:11px;">
+              <div class="card" style="padding:12px 16px; border-left:5px solid #C85A3A;">
+                <div style="display:flex; justify-content:space-between;"><strong>美食料理</strong><span style="color:#C85A3A; font-weight:700;">22 篇（24%）</span></div>
+                <p>探店避雷、高 CP 值清單、15 分鐘快手料理、超商盲測評比</p>
+              </div>
+              <div class="card" style="padding:12px 16px; border-left:5px solid #426278;">
+                <div style="display:flex; justify-content:space-between;"><strong>旅遊住宿</strong><span style="color:#426278; font-weight:700;">17 篇（19%）</span></div>
+                <p>48 小時不繞路地圖、旅宿實住細節開箱、行李打包與省錢攻略</p>
+              </div>
+              <div class="card" style="padding:12px 16px; border-left:5px solid #7A536C;">
+                <div style="display:flex; justify-content:space-between;"><strong>穿搭好物</strong><span style="color:#7A536C; font-weight:700;">18 篇（20%）</span></div>
+                <p>身形修飾實穿對比、一衣多穿公式、平替 vs 專櫃盲測、翻包好物</p>
+              </div>
+              <div class="card" style="padding:12px 16px; border-left:5px solid #4E6E58;">
+                <div style="display:flex; justify-content:space-between;"><strong>健康自律</strong><span style="color:#4E6E58; font-weight:700;">14 篇（16%）</span></div>
+                <p>外食減脂搭配、睡前肩頸跟練、21 天輕自律連載、舒壓重置</p>
+              </div>
+              <div class="card" style="padding:12px 16px; border-left:5px solid #B8862E;">
+                <div style="display:flex; justify-content:space-between;"><strong>策略復盤與共創</strong><span style="color:#B8862E; font-weight:700;">19 篇（21%）</span></div>
+                <p>體檢、每週復盤、里程碑結案、直播茶會、品牌 SOP 歸檔</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>五大內容支柱與配比</span><span>05 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 6: FUNNEL & 4 IP SERIES -->
+      <section class="slide" data-title="漏斗模型與 4 檔固定 IP">
+        <div class="s-kicker">05 / FUNNEL &amp; IP SERIES</div>
+        <h2 class="s-title">TOFU / MOFU / BOFU 漏斗 × 四檔旗艦 IP 欄目</h2>
+        <p class="s-sub">讓陌生人停下來、讓受眾願意收藏、讓鐵粉信任並產生商業轉換。</p>
+        <div class="s-body">
+          <div class="g3" style="margin-bottom:18px;">
+            <div class="card" style="background:#FBECE7; border-color:#F0C9BC;">
+              <strong style="color:#A54328;">TOFU 破圈觸及・32 篇（36%）</strong>
+              <p>反差痛點、價格揭密、熱門實測，搶佔陌生推薦流量池。</p>
+            </div>
+            <div class="card" style="background:#E7EFF4; border-color:#C2D5E2;">
+              <strong style="color:#314B5D;">MOFU 價值收藏・22 篇（24%）</strong>
+              <p>地圖懶人包、搭配公式、檢核表，拉升收藏與主頁點擊。</p>
+            </div>
+            <div class="card" style="background:#E8F0EA; border-color:#C3D8C9;">
+              <strong style="color:#3A5643;">BOFU 信任轉化・36 篇（40%）</strong>
+              <p>深度長片、Q&amp;A 直播、復盤共創、商案樣板與清單領取。</p>
+            </div>
+          </div>
+          <div class="g4">
+            <div class="card" style="border-top:4px solid #C85A3A;">
+              <span class="pill" style="background:#FBECE7; color:#C85A3A;">EP.1 – EP.5</span>
+              <h4>《實測不踩雷》</h4>
+              <p>排隊名店盲測、超商新品紅黑榜、友人改造、二訪真實檢驗。自帶爭議與轉發動能。</p>
+            </div>
+            <div class="card" style="border-top:4px solid #7A536C;">
+              <span class="pill" style="background:#F3EAF0; color:#7A536C;">EP.1 – EP.3</span>
+              <h4>《一衣多穿公式》</h4>
+              <p>西裝外套、白襯衫、上班五日膠囊穿搭與質感細節微距挑選。高收藏常青欄目。</p>
+            </div>
+            <div class="card" style="border-top:4px solid #426278;">
+              <span class="pill" style="background:#E7EFF4; color:#426278;">EP.1 – EP.3</span>
+              <h4>《48小時微旅行》</h4>
+              <p>嘉義慢旅、宜蘭放空溫泉、高鐵週末提案。兼具長尾搜尋價值與旅宿商案示範。</p>
+            </div>
+            <div class="card" style="border-top:4px solid #4E6E58;">
+              <span class="pill" style="background:#E8F0EA; color:#4E6E58;">21 天連載</span>
+              <h4>《21天輕自律》</h4>
+              <p>打卡表＋每週真實卡關紀錄＋結案抽獎，創造最強社群陪伴感與 UGC 擴散。</p>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>內容漏斗與固定 IP 欄目</span><span>06 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 7: REPURPOSE MATRIX -->
+      <section class="slide" data-title="五平台一魚多吃分發矩陣">
+        <div class="s-kicker">06 / OMNI-CHANNEL MATRIX</div>
+        <h2 class="s-title">一源多用：五平台「一魚多吃」原生分發矩陣</h2>
+        <p class="s-sub">同一份高成本母體拍攝素材，透過各平台專屬改寫，放大 4–5 倍觸及槓桿。</p>
+        <div class="s-body">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:22%;">母體素材來源</th>
+                <th>Instagram（90 場）</th>
+                <th>Threads（29 場）</th>
+                <th>YouTube（24 場）</th>
+                <th>TikTok / 小紅書（32 / 39 場）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1 支 YT 長片</strong><br /><span style="color:var(--ink-3);">8–15 分鐘</span></td>
+                <td>切出 2 支精華 Reels + 1 篇重點整理輪播</td>
+                <td>拆成 3 則金句或踩雷觀點串文引流</td>
+                <td>主打建立深度信任與商案提案代表作</td>
+                <td>TikTok 快剪反差片段；小紅書做截圖攻略</td>
+              </tr>
+              <tr>
+                <td><strong>1 次探店 / 住宿拍攝</strong><br /><span style="color:var(--ink-3);">實地採集</span></td>
+                <td>「值不值得去」Reels + 限動即時投票評分</td>
+                <td>當天發真實無濾鏡短評測社群共鳴</td>
+                <td>納入主題合集或 48 小時旅遊 Vlog</td>
+                <td>TikTok 價格衝擊；小紅書地址價位攻略頁</td>
+              </tr>
+              <tr>
+                <td><strong>1 篇高收藏輪播圖文</strong><br /><span style="color:var(--ink-3);">穿搭 / 健康</span></td>
+                <td>8 頁乾貨輪播衝收藏＋限動單品連結</td>
+                <td>把痛點改成提問句互動測試</td>
+                <td>累積 3 篇後整合成深度主題長片</td>
+                <td>原圖轉 3:4 比例搭配強搜尋關鍵字發布</td>
+              </tr>
+              <tr>
+                <td><strong>1 則 Threads 爆文串</strong><br /><span style="color:var(--ink-3);">留言 &gt; 30</span></td>
+                <td>擴寫成 45s 口播 Reels 講透解法</td>
+                <td>置頂留言補充延伸清單導流主頁</td>
+                <td>作為 Q&amp;A 聊天或直播茶會素材</td>
+                <td>回應網友留言格式拍「解答篇」短影音</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="s-foot"><span>跨平台原生分發 SOP</span><span>07 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 8: 90-DAY ROADMAP -->
+      <section class="slide" data-title="90 天三階段成長藍圖">
+        <div class="s-kicker">07 / 90-DAY ROADMAP</div>
+        <h2 class="s-title">三階段推進節奏：診斷 → 放量 → 變現沉澱</h2>
+        <p class="s-sub">每個階段 30 天，設定明確出口檢核門檻，確定達標再進入下一階段放量。</p>
+        <div class="s-body">
+          <div class="g3" style="align-items:stretch;">
+            <div class="card" style="border-top:6px solid #C85A3A;">
+              <span class="pill" style="background:#FBECE7; color:#C85A3A;">PHASE 1・DAY 1–30</span>
+              <h3 style="font-family:var(--font-serif); margin:4px 0 6px; font-size:20px;">診斷重塑與鉤子測試</h3>
+              <p style="font-weight:600; color:var(--ink); margin-bottom:8px;">找出停滯病灶，跑出 2–3 條爆款原型</p>
+              <ul>
+                <li>D1–2 完成 90 天數據體檢與主頁 3 秒門面重塑。</li>
+                <li>執行 4 組以上 A/B Hook／封面／節奏對照測試。</li>
+                <li>Threads 每週測題並完成「網友點名咖啡廳」二創。</li>
+                <li>D29 拍板 Phase 2 四檔固定 IP 欄目。</li>
+              </ul>
+            </div>
+            <div class="card" style="border-top:6px solid #426278;">
+              <span class="pill" style="background:#E7EFF4; color:#426278;">PHASE 2・DAY 31–60</span>
+              <h3 style="font-family:var(--font-serif); margin:4px 0 6px; font-size:20px;">爆款放量與系列 IP</h3>
+              <p style="font-weight:600; color:var(--ink); margin-bottom:8px;">固定欄目追更，放大跨平台導流</p>
+              <ul>
+                <li>四大固定 IP 正式開播，統一編號視覺識別。</li>
+                <li>D41 / D59 執行創作者 Collab 聯名互換精準新粉。</li>
+                <li>D52 完成《21天輕自律》結案抽獎拉升鐵粉黏著。</li>
+                <li>D53 上線「60+ 點位總地圖」留言領取漏斗。</li>
+              </ul>
+            </div>
+            <div class="card" style="border-top:6px solid #4E6E58;">
+              <span class="pill" style="background:#E8F0EA; color:#4E6E58;">PHASE 3・DAY 61–90</span>
+              <h3 style="font-family:var(--font-serif); margin:4px 0 6px; font-size:20px;">社群沉澱與變現規模化</h3>
+              <p style="font-weight:600; color:var(--ink); margin-bottom:8px;">轉換商業合作樣板，封裝下季 SOP</p>
+              <ul>
+                <li>產出 3 類標竿商案樣板（飲食／穿搭選品／旅宿）。</li>
+                <li>D74 舉辦首次晚間生活直播茶會深化鐵粉關係。</li>
+                <li>D79 執行 30 天實測許願選品軟性轉換測試。</li>
+                <li>D88–90 更新 Media Kit、歸檔 SOP 與下季藍圖。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>90 天三階段總藍圖</span><span>08 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 9: SIGNATURE TOPICS -->
+      <section class="slide" data-title="三階段代表選題一覽">
+        <div class="s-kicker">08 / SIGNATURE TOPICS</div>
+        <h2 class="s-title">高潛力代表選題範例（含前 3 秒 Hook 設計）</h2>
+        <p class="s-sub">全部 90 天皆已寫好開場白、拍攝大綱、CTA 與子任務檢核，團隊可直接開拍。</p>
+        <div class="s-body">
+          <table>
+            <thead>
+              <tr><th>階段 / 天數</th><th>支柱</th><th>代表選題</th><th>前 3 秒黃金鉤子</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>P1・Day 3</strong></td><td>美食</td>
+                <td>花 $1,200 實測 3 家網美早午餐：哪家值得排隊？</td>
+                <td>「週末跟風排了 1.5 小時，只有 1 家我會帶朋友二訪！」</td>
+              </tr>
+              <tr>
+                <td><strong>P1・Day 15</strong></td><td>穿搭</td>
+                <td>3 種寬褲版型實穿對比，直接少 5 公斤視覺感</td>
+                <td>「這 2 種褲型再貴都別買！實穿直接差一個尺碼。」</td>
+              </tr>
+              <tr>
+                <td><strong>P1・Day 23</strong></td><td>旅遊</td>
+                <td>兩天一夜不繞路地圖（留言『地圖』領取連結）</td>
+                <td>「別再把週末浪費在繞路！照這張地圖玩 48 小時。」</td>
+              </tr>
+              <tr>
+                <td><strong>P2・Day 31</strong></td><td>美食 IP</td>
+                <td>【實測不踩雷 EP.1】名店 vs 在地老店盲測差 3 倍價</td>
+                <td>「差了 3 倍價錢，蒙眼吃下去真的吃得出差別嗎？」</td>
+              </tr>
+              <tr>
+                <td><strong>P2・Day 41</strong></td><td>聯名</td>
+                <td>【Collab】158cm vs 170cm 同件單品互換穿搭</td>
+                <td>「同樣一件洋裝，兩種身高到底誰更適合？直接互換！」</td>
+              </tr>
+              <tr>
+                <td><strong>P2・Day 53</strong></td><td>資源包</td>
+                <td>全年 12 趟超過 60 個親測美食＋旅遊總地圖</td>
+                <td>「這一年真正會再訪的 60 個點位全部整理成一張地圖！」</td>
+              </tr>
+              <tr>
+                <td><strong>P3・Day 68</strong></td><td>商案樣板</td>
+                <td>質感旅宿 24 小時沉浸式開箱（含省錢時段建議）</td>
+                <td>「不用飛日本！在台灣早上一睜眼就被山海療癒。」</td>
+              </tr>
+              <tr>
+                <td><strong>P3・Day 74</strong></td><td>鐵粉直播</td>
+                <td>晚間生活直播茶會：行程健檢＋穿搭 Q&amp;A</td>
+                <td>「今晚不趕剪片、泡杯熱茶直接開聊！」</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="s-foot"><span>代表選題與鉤子示範</span><span>09 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 10: TEAM WORKFLOW -->
+      <section class="slide" data-title="每週團隊批量產線排程">
+        <div class="s-kicker">09 / TEAM OPERATIONS</div>
+        <h2 class="s-title">每週 27.5 小時團隊標準運作排程（Batching）</h2>
+        <p class="s-sub">透過集中拍攝與分工流水線，告別臨時找靈感與斷更焦慮。</p>
+        <div class="s-body">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:grid; grid-template-columns:64px 72px 150px 1fr 220px; gap:14px; align-items:center; background:var(--surface); border:1px solid var(--border); padding:11px 16px; border-radius:10px;">
+              <strong>週一</strong><span style="color:var(--accent); font-weight:700;">4.5h</span><span style="font-size:12px; color:var(--ink-3);">企劃 / 數據</span>
+              <div style="background:var(--warm); height:12px; border-radius:99px;"><div style="width:75%; height:100%; background:#C85A3A; border-radius:99px;"></div></div>
+              <span style="font-size:12.5px;">復盤上週數據＋定稿腳本</span>
+            </div>
+            <div style="display:grid; grid-template-columns:64px 72px 150px 1fr 220px; gap:14px; align-items:center; background:var(--surface); border:1px solid var(--border); padding:11px 16px; border-radius:10px;">
+              <strong>週二</strong><span style="color:var(--accent); font-weight:700;">6.0h</span><span style="font-size:12px; color:var(--ink-3);">主持人 / 攝影</span>
+              <div style="background:var(--warm); height:12px; border-radius:99px;"><div style="width:100%; height:100%; background:#A94529; border-radius:99px;"></div></div>
+              <span style="font-size:12.5px;"><strong>集中批量拍攝日</strong>（多版 Hook）</span>
+            </div>
+            <div style="display:grid; grid-template-columns:64px 72px 150px 1fr 220px; gap:14px; align-items:center; background:var(--surface); border:1px solid var(--border); padding:11px 16px; border-radius:10px;">
+              <strong>週三</strong><span style="color:var(--accent); font-weight:700;">4.5h</span><span style="font-size:12px; color:var(--ink-3);">剪輯 / 設計</span>
+              <div style="background:var(--warm); height:12px; border-radius:99px;"><div style="width:75%; height:100%; background:#426278; border-radius:99px;"></div></div>
+              <span style="font-size:12.5px;">粗精剪＋統一封面設計</span>
+            </div>
+            <div style="display:grid; grid-template-columns:64px 72px 150px 1fr 220px; gap:14px; align-items:center; background:var(--surface); border:1px solid var(--border); padding:11px 16px; border-radius:10px;">
+              <strong>週四</strong><span style="color:var(--accent); font-weight:700;">4.5h</span><span style="font-size:12px; color:var(--ink-3);">社群 / 設計</span>
+              <div style="background:var(--warm); height:12px; border-radius:99px;"><div style="width:75%; height:100%; background:#7A536C; border-radius:99px;"></div></div>
+              <span style="font-size:12.5px;">輪播圖文＋Threads 多篇改寫</span>
+            </div>
+            <div style="display:grid; grid-template-columns:64px 72px 150px 1fr 220px; gap:14px; align-items:center; background:var(--surface); border:1px solid var(--border); padding:11px 16px; border-radius:10px;">
+              <strong>週五</strong><span style="color:var(--accent); font-weight:700;">3.5h</span><span style="font-size:12px; color:var(--ink-3);">剪輯 / 社群</span>
+              <div style="background:var(--warm); height:12px; border-radius:99px;"><div style="width:58%; height:100%; background:#4E6E58; border-radius:99px;"></div></div>
+              <span style="font-size:12.5px;">YT 長片上架＋黃金 1h 互動</span>
+            </div>
+            <div style="display:grid; grid-template-columns:64px 72px 150px 1fr 220px; gap:14px; align-items:center; background:var(--surface); border:1px solid var(--border); padding:11px 16px; border-radius:10px;">
+              <strong>週六–日</strong><span style="color:var(--accent); font-weight:700;">4.5h</span><span style="font-size:12px; color:var(--ink-3);">全團隊輕量</span>
+              <div style="background:var(--warm); height:12px; border-radius:99px;"><div style="width:75%; height:100%; background:#B8862E; border-radius:99px;"></div></div>
+              <span style="font-size:12.5px;">限動日常＋TikTok/小紅書＋復盤</span>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>每週 27.5 小時團隊分工排程（日曆含預熱日均約 30.1h）</span><span>10 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 11: A/B TESTING -->
+      <section class="slide" data-title="A/B 鉤子與封面測試系統">
+        <div class="s-kicker">10 / EXPERIMENTATION</div>
+        <h2 class="s-title">用數據取代猜測：Phase 1 四大 A/B 測試實驗</h2>
+        <p class="s-sub">每次只測試一個變數（鉤子、標題、節奏、CTA），留下專屬的高留存勝利公式。</p>
+        <div class="s-body">
+          <div class="g2">
+            <div class="card">
+              <span class="pill" style="background:var(--accent-soft); color:var(--accent);">W1｜Hook 開場</span>
+              <h4>台北早午餐真實避雷評比</h4>
+              <p><strong>A（時間成本）：</strong>「週末跟風排了 1.5 小時，這家到底值不值？」</p>
+              <p style="margin-top:6px;"><strong>B（金錢實測）：</strong>「花 $1,200 吃 3 家早午餐，只有這 1 家會回訪」</p>
+              <p style="margin-top:8px; font-size:11.5px; color:var(--sage); font-weight:700;">比較指標：3 秒留存率 / 分享率</p>
+            </div>
+            <div class="card">
+              <span class="pill" style="background:var(--plum-soft); color:var(--plum);">W2｜封面標題</span>
+              <h4>梨形身材顯瘦褲型實測</h4>
+              <p><strong>A（正向教學）：</strong>「顯瘦牛仔褲怎麼挑？3 個版型重點」</p>
+              <p style="margin-top:6px;"><strong>B（負面避雷）：</strong>「這 2 種褲型再貴都別買！實穿直接多 5 公斤」</p>
+              <p style="margin-top:8px; font-size:11.5px; color:var(--sage); font-weight:700;">比較指標：封面點擊率 / 收藏率</p>
+            </div>
+            <div class="card">
+              <span class="pill" style="background:var(--sage-soft); color:var(--sage);">W3｜影片節奏</span>
+              <h4>外食族超商減脂組合</h4>
+              <p><strong>A（氛圍感）：</strong>慢節奏質感配樂＋簡約文字說明（無口播）</p>
+              <p style="margin-top:6px;"><strong>B（高密度）：</strong>第一人稱快節奏口播＋價格熱量彈出字卡</p>
+              <p style="margin-top:8px; font-size:11.5px; color:var(--sage); font-weight:700;">比較指標：完播率 / 互動率</p>
+            </div>
+            <div class="card">
+              <span class="pill" style="background:var(--slate-soft); color:var(--slate);">W4｜CTA 設計</span>
+              <h4>台南兩天一夜不繞路地圖</h4>
+              <p><strong>A（一般提醒）：</strong>「記得收藏，下次去台南一定用得到！」</p>
+              <p style="margin-top:6px;"><strong>B（關鍵字誘餌）：</strong>「留言『台南』我把 Google 地圖傳給你」</p>
+              <p style="margin-top:8px; font-size:11.5px; color:var(--sage); font-weight:700;">比較指標：留言數 / 收藏數</p>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>科學化 A/B 測試機制（可於看板標記勝出版本）</span><span>11 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 12: KPI ROADMAP -->
+      <section class="slide" data-title="90 天 KPI 成長里程碑">
+        <div class="s-kicker">11 / KPI MILESTONES</div>
+        <h2 class="s-title">90 天階段 KPI 目標與成長曲線</h2>
+        <p class="s-sub">由 Day 0 基準線出發，每 30 天檢核一次，避免只看虛榮點讚數。</p>
+        <div class="s-body">
+          <table>
+            <thead>
+              <tr><th>關鍵指標</th><th>Day 0 基準</th><th>Day 30 目標</th><th>Day 60 目標</th><th>Day 90 目標</th><th>成長幅度</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>單月總觸及／觀看數</strong></td><td>120,000 次</td><td>200,000 次</td><td>380,000 次</td><td><strong>600,000 次</strong></td><td style="color:var(--sage); font-weight:700;">5.0x</td></tr>
+              <tr><td><strong>平均貼文互動率</strong></td><td>2.1%</td><td>3.2%</td><td>4.0%</td><td><strong>4.8%</strong></td><td style="color:var(--sage); font-weight:700;">+2.7 pt</td></tr>
+              <tr><td><strong>IG 輪播／攻略收藏率</strong></td><td>1.8%</td><td>3.0%</td><td>4.2%</td><td><strong>5.0%</strong></td><td style="color:var(--sage); font-weight:700;">2.8x</td></tr>
+              <tr><td><strong>短影音 3 秒留存率</strong></td><td>42%</td><td>55%</td><td>62%</td><td><strong>68%</strong></td><td style="color:var(--sage); font-weight:700;">+26 pt</td></tr>
+              <tr><td><strong>淨新增追蹤（累計）</strong></td><td>0 人</td><td>1,500 人</td><td>4,500 人</td><td><strong>9,000 人</strong></td><td style="color:var(--sage); font-weight:700;">累計成長</td></tr>
+              <tr><td><strong>Threads 單則均留言</strong></td><td>4 則</td><td>12 則</td><td>20 則</td><td><strong>30 則</strong></td><td style="color:var(--sage); font-weight:700;">7.5x</td></tr>
+              <tr><td><strong>YouTube 長片均觀看</strong></td><td>1,800 次</td><td>3,500 次</td><td>6,500 次</td><td><strong>12,000 次</strong></td><td style="color:var(--sage); font-weight:700;">6.7x</td></tr>
+              <tr><td><strong>有效品牌合作洽詢</strong></td><td>1 件</td><td>3 件</td><td>6 件</td><td><strong>10 件</strong></td><td style="color:var(--sage); font-weight:700;">10x</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="s-foot"><span>KPI 基準與三階段目標（皆可在看板即時更新實際值）</span><span>12 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 13: MONETIZATION -->
+      <section class="slide" data-title="商業變現與商案樣板">
+        <div class="s-kicker">12 / MONETIZATION PATH</div>
+        <h2 class="s-title">不傷粉的變現佈局：三大標竿商案樣板＋私域漏斗</h2>
+        <p class="s-sub">先用 60 天高價值與誠實評比累積信任，Phase 3 推出可立即報價的質感合作產品線。</p>
+        <div class="s-body">
+          <div class="g3" style="margin-bottom:18px;">
+            <div class="card" style="border-top:4px solid #C85A3A;">
+              <span class="pill" style="background:#FBECE7; color:#C85A3A;">樣板 #1｜Day 61</span>
+              <h4>飲食／宅家饗宴置入</h4>
+              <p>以「週末居家法式微醺小聚」包裹產品，賣的是生活嚮往而非唸稿業配，同步留存 4K 橫式授權素材。</p>
+            </div>
+            <div class="card" style="border-top:4px solid #7A536C;">
+              <span class="pill" style="background:#F3EAF0; color:#7A536C;">樣板 #2｜Day 64</span>
+              <h4>穿搭／生活選品導購</h4>
+              <p>一衣多穿場景＋尺寸實測＋Linktree 乾淨連結頁，為後續服飾包袋合作與常態團購建立轉換率基準。</p>
+            </div>
+            <div class="card" style="border-top:4px solid #426278;">
+              <span class="pill" style="background:#E7EFF4; color:#426278;">樣板 #3｜Day 68</span>
+              <h4>旅宿／景點深度開箱</h4>
+              <p>電影感 24 小時沉浸式體驗＋平日省錢時段比較，建立飯店公關端指名度最高的高單價合作門面。</p>
+            </div>
+          </div>
+          <div class="card" style="background:var(--warm); display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+            <div>
+              <strong>信任護城河原則：</strong>
+              <span style="font-size:13px; color:var(--ink-2);">每檔商業推薦必說「適合誰」與「誰不用買」・嚴控業配比例低於 20%・持續監測退追率與留言溫度。</span>
+            </div>
+            <span class="pill" style="margin:0; background:var(--ink); color:#FAF7F2;">Day 81 寄出 Media Kit 開發 5 品牌</span>
+          </div>
+        </div>
+        <div class="s-foot"><span>商業變現與長期品牌資產</span><span>13 / 14</span></div>
+      </section>
+
+      <!-- SLIDE 14: NEXT STEPS -->
+      <section class="slide slide-dark" data-title="風險備案與立即啟動步驟">
+        <div class="s-kicker">13 / RISK &amp; NEXT STEPS</div>
+        <h2 class="s-title">風險控管與本週立即啟動 3 步驟</h2>
+        <p class="s-sub">企劃已全部準備就緒，團隊只需按表啟動 Day 1。</p>
+        <div class="s-body">
+          <div class="g2" style="gap:26px;">
+            <div>
+              <h4 style="color:#F0B6A0; margin:0 0 12px; font-size:15px;">常見執行風險與預案</h4>
+              <div style="display:flex; flex-direction:column; gap:10px; font-size:13px;">
+                <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:12px 14px;">
+                  <strong>天候／場地臨時取消：</strong>常備 15 題室內備案（居家料理、翻包記、穿搭對比、超商評比）。
+                </div>
+                <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:12px 14px;">
+                  <strong>數據波動焦慮：</strong>只看每週均值與 Top/Bottom 3 差異，避免因單篇低谷擅自推翻策略。
+                </div>
+                <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:12px 14px;">
+                  <strong>團隊工時過載：</strong>善用週二 Batching 批量拍攝，每週日保留 1 次緩衝與數據備份 JSON。
+                </div>
+              </div>
+            </div>
+            <div>
+              <h4 style="color:#F0B6A0; margin:0 0 12px; font-size:15px;">本週立即行動（Launch Checklist）</h4>
+              <ol style="margin:0 0 22px; padding-left:20px; color:rgba(250,247,242,0.88); font-size:14px; line-height:1.9;">
+                <li>完成 <strong>Day 1 帳號體檢</strong>：匯出過去 90 天 Top/Bottom 5。</li>
+                <li>敲定 <strong>2 套固定封面模板</strong>與更新各平台 Bio 門面。</li>
+                <li>排定第一個<strong>週二集中拍攝日</strong>，同步錄製 A/B 雙版 Hook。</li>
+              </ol>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="index.html" class="c-btn" style="background:var(--accent); border-color:var(--accent); padding:10px 18px;">進入互動式執行看板 →</a>
+                <a href="website.html" class="c-btn" style="padding:10px 18px;">返回企劃展示網站</a>
+                <a href="lifestyle-90day-presentation.pptx" download class="c-btn" style="padding:10px 18px;">下載可編輯 PPTX</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>感謝觀看・祝 90 天突破停滯大成功</span><span>14 / 14</span></div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Progress line -->
+  <div class="progress-bar-top"><div id="progBar" style="width:7.14%"></div></div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="ctrl-group">
+      <a href="website.html" class="c-btn">← 展示網站</a>
+      <a href="index.html" class="c-btn">執行看板</a>
+    </div>
+    <div class="ctrl-group">
+      <button class="c-btn" id="btnPrev" title="上一頁 (←)">‹ 上一頁</button>
+      <span id="pageLabel" style="min-width:64px; text-align:center; font-weight:700;">1 / 14</span>
+      <button class="c-btn" id="btnNext" title="下一頁 (→)">下一頁 ›</button>
+    </div>
+    <div class="ctrl-group">
+      <button class="c-btn" id="btnOverview" title="總覽所有頁面 (G)">頁面目錄</button>
+      <button class="c-btn" id="btnFullscreen" title="全螢幕 (F)">全螢幕</button>
+      <button class="c-btn" onclick="window.print()" title="列印或另存 PDF">列印 / PDF</button>
+    </div>
+  </div>
+
+  <!-- Slide Overview Modal -->
+  <div class="overview-modal" id="ovModal">
+    <div style="max-width:1240px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; color:#FAF7F2;">
+      <h3 style="margin:0; font-family:var(--font-serif);">簡報頁面目錄（共 14 頁）</h3>
+      <button class="c-btn" id="btnCloseOv">關閉 (Esc)</button>
+    </div>
+    <div class="ov-grid" id="ovGrid"></div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let idx = 0;
+
+    function go(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      document.getElementById("pageLabel").textContent = `${idx + 1} / ${slides.length}`;
+      document.getElementById("progBar").style.width = `${((idx + 1) / slides.length) * 100}%`;
+      history.replaceState(null, "", `#${idx + 1}`);
+      renderOv();
+    }
+
+    function renderOv() {
+      document.getElementById("ovGrid").innerHTML = slides.map((s, i) => `
+        <div class="ov-item ${i === idx ? "current" : ""}" onclick="go(${i}); document.getElementById('ovModal').classList.remove('open')">
+          <div style="font-size:11px; color:#F0B6A0; font-weight:700; margin-bottom:4px;">SLIDE ${String(i + 1).padStart(2, "0")}</div>
+          <div style="font-size:13.5px; font-weight:600;">${s.dataset.title || "頁面 " + (i + 1)}</div>
+        </div>`).join("");
+    }
+
+    document.getElementById("btnPrev").addEventListener("click", () => go(idx - 1));
+    document.getElementById("btnNext").addEventListener("click", () => go(idx + 1));
+    document.getElementById("btnOverview").addEventListener("click", () => document.getElementById("ovModal").classList.add("open"));
+    document.getElementById("btnCloseOv").addEventListener("click", () => document.getElementById("ovModal").classList.remove("open"));
+    document.getElementById("btnFullscreen").addEventListener("click", () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); go(idx + 1); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(idx - 1); }
+      else if (e.key === "Home") go(0);
+      else if (e.key === "End") go(slides.length - 1);
+      else if (e.key.toLowerCase() === "g") document.getElementById("ovModal").classList.toggle("open");
+      else if (e.key.toLowerCase() === "f") document.getElementById("btnFullscreen").click();
+      else if (e.key === "Escape") document.getElementById("ovModal").classList.remove("open");
+    });
+
+    // Touch swipe support
+    let touchX = 0;
+    document.addEventListener("touchstart", e => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].screenX - touchX;
+      if (Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    const hashNum = parseInt(location.hash.replace("#", ""), 10);
+    go(Number.isFinite(hashNum) ? hashNum - 1 : 0);
+  </script>
+</body>
+</html>

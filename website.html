@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生活風格自媒體｜90 天成長突破企劃網站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-warm: #F3EDE3;
+      --ink: #1F1D1A;
+      --ink-2: #554F46;
+      --ink-3: #8A8175;
+      --border: #E4DCCE;
+      --accent: #C85A3A;
+      --accent-soft: #FBECE7;
+      --sage: #4E6E58;
+      --sage-soft: #E8F0EA;
+      --slate: #426278;
+      --slate-soft: #E7EFF4;
+      --ochre: #B8862E;
+      --ochre-soft: #F8F0DF;
+      --plum: #7A536C;
+      --plum-soft: #F3EAF0;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+      --shadow: 0 12px 36px rgba(31, 29, 26, 0.06);
+      --radius: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Nav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #FAF7F2;
+      font-family: var(--font-serif);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta { display: flex; gap: 9px; align-items: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 13.5px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn-dark { background: var(--ink); color: #FAF7F2; }
+    .btn-dark:hover { background: var(--accent); }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .btn-accent:hover { background: #A94529; }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--ink-3); background: var(--surface-warm); }
+    .btn-lg { padding: 12px 24px; font-size: 14.5px; border-radius: 11px; }
+
+    /* Sections */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 80px 0; }
+    .section-alt { background: var(--surface-warm); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.25;
+      margin: 0 0 12px;
+    }
+    .lead {
+      font-size: 15.5px;
+      color: var(--ink-2);
+      max-width: 680px;
+      margin: 0 0 38px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,90,58,0.13), transparent 68%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 4.4vw, 52px);
+      line-height: 1.2;
+      margin: 0 0 18px;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero p {
+      font-size: 16.5px;
+      color: var(--ink-2);
+      margin: 0 0 28px;
+      max-width: 560px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-panel {
+      background: linear-gradient(145deg, #22201C, #3A312A);
+      color: #FAF7F2;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero-panel-head {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: #F0BFA9;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 13px;
+      padding: 15px 16px;
+    }
+    .hero-stat strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.15;
+      color: #FFFFFF;
+    }
+    .hero-stat span { font-size: 12px; color: rgba(250,247,242,0.72); }
+    .hero-panel-foot {
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding-top: 14px;
+      font-size: 12.5px;
+      color: rgba(250,247,242,0.8);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Cards & Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(31,29,26,0.03);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+    /* Problem -> Solution */
+    .ps-card {
+      border-top: 4px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ps-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .ps-arrow {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--sage-soft);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-top: auto;
+    }
+
+    /* Pillar cards */
+    .pillar-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .pillar-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .pillar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+    .pillar-ip {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    /* Timeline Phases */
+    .phase-card {
+      border-top: 5px solid var(--accent);
+      position: relative;
+      padding: 26px 24px;
+    }
+    .phase-num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .phase-card h3 { font-family: var(--font-serif); font-size: 20px; margin-bottom: 8px; }
+    .phase-list { margin: 14px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 13.5px; }
+    .phase-list li { margin-bottom: 7px; }
+
+    /* Sample Topics Filter */
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .fp-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .fp-btn.active { background: var(--ink); color: #FAF7F2; border-color: var(--ink); }
+
+    .sample-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sample-hook {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      padding: 7px 10px;
+      border-radius: 0 7px 7px 0;
+    }
+
+    /* Platform Matrix */
+    .plat-card { text-align: left; }
+    .plat-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+
+    /* Weekly Workflow bars */
+    .wf-row {
+      display: grid;
+      grid-template-columns: 60px 64px 1fr 180px;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13.5px;
+    }
+    .wf-row:last-child { border-bottom: 0; }
+    .wf-bar-wrap { background: var(--surface-warm); height: 12px; border-radius: 99px; overflow: hidden; }
+    .wf-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #DF8462); border-radius: 99px; }
+
+    /* CTA Footer Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, #211E1A, #3A312A);
+      color: #FAF7F2;
+      border-radius: 22px;
+      padding: 46px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .cta-banner h2 { font-family: var(--font-serif); font-size: 30px; margin: 0 0 8px; }
+    .cta-banner p { margin: 0; color: rgba(250,247,242,0.78); font-size: 15px; max-width: 560px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      font-size: 13px;
+      color: var(--ink-3);
+      text-align: center;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .grid-2 { grid-template-columns: 1fr; }
+      .grid-5 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .wf-row { grid-template-columns: 52px 54px 1fr; }
+      .wf-focus { display: none; }
+    }
+    @media (max-width: 600px) {
+      .grid-5, .grid-4, .hero-stats { grid-template-columns: 1fr; }
+      .hero { padding: 48px 0; }
+      section { padding: 56px 0; }
+      .cta-banner { padding: 30px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topnav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">90</span>
+        <span>生活風格自媒體企劃</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#diagnosis">停滯破局</a>
+        <a href="#pillars">內容支柱</a>
+        <a href="#roadmap">90天藍圖</a>
+        <a href="#samples">代表選題</a>
+        <a href="#kpi">KPI目標</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="presentation.html" class="btn btn-outline">簡報模式</a>
+        <a href="index.html" class="btn btn-dark">進入互動看板 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">LIFESTYLE CREATOR GROWTH PLAN・DAY 1 – DAY 90</div>
+          <h1>把停滯的帳號，<br />重塑成<em>高觸及、高收藏</em>的<br />內容成長引擎。</h1>
+          <p>專為全職／團隊運作的生活風格創作者打造的 90 天作戰系統。整合美食、旅遊、穿搭、健康四大支柱，以「診斷重塑 × 黃金鉤子測試 × 4 檔固定 IP × 5 平台分發」打破流量天花板。</p>
+          <div class="hero-actions">
+            <a href="index.html" class="btn btn-dark btn-lg">開啟 90 天執行看板 →</a>
+            <a href="presentation.html" class="btn btn-accent btn-lg">觀看互動簡報</a>
+            <a href="lifestyle-90day-presentation.pptx" download class="btn btn-outline btn-lg">下載 PPTX 簡報</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="hero-panel-head">PROJECT SNAPSHOT・核心規模</div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>90 天</strong><span>逐日獨立選題與執行重點</span></div>
+            <div class="hero-stat"><strong>5 平台</strong><span>IG・Threads・YT・TikTok・小紅書</span></div>
+            <div class="hero-stat"><strong>4 檔 IP</strong><span>可追更、可複製的固定欄目</span></div>
+            <div class="hero-stat"><strong>30.1h</strong><span>平均每週團隊批量產能</span></div>
+          </div>
+          <div class="hero-panel-foot">
+            <span>🎯 目標：突破觸及與互動停滯</span>
+            <span>📅 彈性 Day 1 – Day 90</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem -> Solution -->
+    <section id="diagnosis" class="section-alt">
+      <div class="container">
+        <div class="eyebrow">01 / DIAGNOSIS</div>
+        <h2 class="h2">為什麼帳號會停滯？三個關鍵病灶與破局公式</h2>
+        <p class="lead">大多數生活風格帳號不是「不夠努力」，而是把力氣花在低槓桿的自嗨紀錄、缺乏一致包裝與單一平台重複搬運。</p>
+        <div class="grid-3">
+          <div class="card ps-card">
+            <span class="ps-badge">痛點 01｜選題太像日記</span>
+            <h3>「今天去哪吃」缺乏點開理由</h3>
+            <p>陌生觀眾不認識你，不會為單純的個人紀錄停留或收藏，導致非粉絲觸及長期偏低。</p>
+            <div class="ps-arrow">→ 改寫為「受眾價值＋反差實測」：幫你避雷、省錢、變美、省時。</div>
+          </div>
+          <div class="card ps-card">
+            <span class="ps-badge">痛點 02｜前 3 秒留不住人</span>
+            <h3>寒暄開場與風格不一致</h3>
+            <p>習慣用「哈囉大家好」開場、每篇封面風格跳躍，3 秒留存低於 45%，直接被演算法限流。</p>
+            <div class="ps-arrow">→ 執行 A/B 鉤子測試：數字結果先行＋大字動態字幕＋2 套固定封面模板。</div>
+          </div>
+          <div class="card ps-card">
+            <span class="ps-badge">痛點 03｜產能耗損無沉澱</span>
+            <h3>單次拍攝只用一次、斷更焦慮</h3>
+            <p>每次拍完只發一支 Reels，既浪費團隊時間又沒建立可累積的常青攻略與搜尋流量。</p>
+            <div class="ps-arrow">→ 導入 Batching 批量日＋「一魚多吃」矩陣，1 次母體素材拆出 5 平台內容。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillars & IP -->
+    <section id="pillars">
+      <div class="container">
+        <div class="eyebrow">02 / CONTENT PILLARS & IP</div>
+        <h2 class="h2">五大內容支柱 × 四檔固定追更 IP</h2>
+        <p class="lead">兼顧「流量破圈（TOFU）」、「實用收藏（MOFU）」與「信任變現（BOFU）」，建立鮮明且可長久經營的生活風格品牌。</p>
+        <div class="grid-5" id="pillarsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Platform Matrix -->
+    <section class="section-alt">
+      <div class="container">
+        <div class="eyebrow">03 / DISTRIBUTION MATRIX</div>
+        <h2 class="h2">五平台「一魚多吃」原生分發架構</h2>
+        <p class="lead">同一份生活素材，不直接無腦搬運，而是依照各平台演算法與受眾心態改寫成最適合的原生形式。</p>
+        <div class="grid-5" id="platformsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 90-day Roadmap -->
+    <section id="roadmap">
+      <div class="container">
+        <div class="eyebrow">04 / 90-DAY ROADMAP</div>
+        <h2 class="h2">三階段成長推進藍圖（Day 1 – Day 90）</h2>
+        <p class="lead">每 30 天一個清晰戰略焦點，避免一開始就盲目追求爆款或急著變現。</p>
+        <div class="grid-3" id="phasesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Sample Topics -->
+    <section id="samples" class="section-alt">
+      <div class="container">
+        <div class="eyebrow">05 / CONTENT PREVIEW</div>
+        <h2 class="h2">90 天精選代表選題預覽</h2>
+        <p class="lead">每筆任務皆附帶可直接開拍的前 3 秒 Hook、執行重點、CTA 與跨平台分發指引。點擊篩選查看各領域代表題目。</p>
+        <div class="filter-pills" id="sampleFilters"></div>
+        <div class="grid-3" id="sampleGrid"></div>
+        <div style="margin-top:26px; text-align:center;">
+          <a href="index.html" class="btn btn-dark btn-lg">前往互動看板瀏覽全部 90 天 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Workflow & KPI -->
+    <section id="kpi">
+      <div class="container">
+        <div class="grid-2">
+          <div>
+            <div class="eyebrow">06 / KPI TARGETS</div>
+            <h2 class="h2">90 天階段成長目標</h2>
+            <p class="lead" style="margin-bottom:22px;">從基準線出發，分階段驗證觸及、留存、收藏與商業詢問度的同步躍升。</p>
+            <div class="card" id="kpiChartBox"></div>
+          </div>
+          <div>
+            <div class="eyebrow">07 / TEAM WORKFLOW</div>
+            <h2 class="h2">每週 27.5 小時標準產線</h2>
+            <p class="lead" style="margin-bottom:22px;">固定批量拍攝與多平台改寫節奏，把團隊腦力留給創意與互動。</p>
+            <div class="card" id="workflowBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section style="padding-top:10px;">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>準備好啟動你的 90 天成長計畫？</h2>
+            <p>直接使用互動式看板勾選任務、編輯文案、記錄每篇貼文成效；或打開提案簡報與下載 PPTX 檔進行團隊對焦。</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="index.html" class="btn btn-accent btn-lg">開啟互動看板 →</a>
+            <a href="presentation.html" class="btn btn-outline btn-lg" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.28); color:#fff;">互動簡報</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      生活風格自媒體｜90 天成長突破企劃專案・包含展示網站、互動看板、網頁簡報與可編輯 PPTX 檔
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="calendar-data.js"></script>
+  <script>
+    const IP_MAP = {
+      food: "《實測不踩雷》EP.1–5",
+      travel: "《48小時微旅行》EP.1–3",
+      style: "《一衣多穿公式》EP.1–3",
+      wellness: "《21天輕自律》連載",
+      strategy: "《週復盤＋粉絲共創》"
+    };
+
+    // Pillars
+    document.getElementById("pillarsGrid").innerHTML = Object.values(PILLARS).map(p => {
+      const cnt = DEFAULT_CALENDAR.filter(d => d.pillar === p.key).length;
+      return `
+        <div class="card pillar-card" style="border-top:4px solid ${p.color}">
+          <div class="pillar-top">
+            <strong style="font-size:15.5px;">${p.label}</strong>
+            <span class="pill" style="background:${p.bg}; color:${p.color}">${cnt} 篇</span>
+          </div>
+          <p>${p.desc}</p>
+          <div class="pillar-ip">代表欄目：<strong>${IP_MAP[p.key]}</strong></div>
+        </div>`;
+    }).join("");
+
+    // Platforms
+    document.getElementById("platformsGrid").innerHTML = Object.values(PLATFORMS).map(pl => {
+      const cnt = DEFAULT_CALENDAR.filter(d => d.platforms.includes(pl.key)).length;
+      return `
+        <div class="card plat-card">
+          <div style="font-weight:700; font-size:15px; margin-bottom:8px;">
+            <span class="plat-dot" style="background:${pl.color}"></span>${pl.label}
+          </div>
+          <p style="font-size:13px; margin-bottom:12px;">${pl.role}</p>
+          <span class="pill" style="background:var(--surface-warm); color:var(--ink-2)">90 天內涵蓋 ${cnt} 場</span>
+        </div>`;
+    }).join("");
+
+    // Phases
+    document.getElementById("phasesGrid").innerHTML = PHASES.map(ph => `
+      <div class="card phase-card" style="border-top-color:${ph.color}">
+        <div class="phase-num" style="color:${ph.color}">${ph.range.toUpperCase()}</div>
+        <h3>${ph.name}</h3>
+        <p style="font-weight:600; color:var(--ink); font-size:13.5px;">${ph.theme}</p>
+        <ul class="phase-list">${ph.goals.map(g => `<li>${g}</li>`).join("")}</ul>
+      </div>`).join("");
+
+    // Sample Topics
+    let sampleCat = "all";
+    const filterCats = [{ key: "all", label: "精選全部" }, ...Object.values(PILLARS).map(p => ({ key: p.key, label: p.label }))];
+    function renderSamples() {
+      document.getElementById("sampleFilters").innerHTML = filterCats.map(c =>
+        `<button class="fp-btn ${sampleCat === c.key ? "active" : ""}" onclick="sampleCat='${c.key}';renderSamples()">${c.label}</button>`
+      ).join("");
+      const pool = sampleCat === "all"
+        ? [3, 4, 15, 23, 31, 34, 41, 52, 68].map(day => DEFAULT_CALENDAR.find(d => d.day === day)).filter(Boolean)
+        : DEFAULT_CALENDAR.filter(d => d.pillar === sampleCat).slice(0, 6);
+      document.getElementById("sampleGrid").innerHTML = pool.map(d => {
+        const p = PILLARS[d.pillar];
+        return `
+          <div class="sample-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:11.5px; font-weight:700; color:var(--ink-3);">DAY ${d.day}・W${d.week}</span>
+              <span class="pill" style="background:${p.bg}; color:${p.color}">${p.short}</span>
+            </div>
+            <div style="font-weight:700; font-size:14.5px; line-height:1.4;">${d.title}</div>
+            <div class="sample-hook">${d.hook}</div>
+            <div style="font-size:12px; color:var(--ink-3); margin-top:auto;">${d.format}・${d.platforms.join(" / ")}</div>
+          </div>`;
+      }).join("");
+    }
+    renderSamples();
+
+    // KPI Chart (Clean SVG horizontal progression)
+    const showKpis = DEFAULT_KPI.slice(0, 6);
+    document.getElementById("kpiChartBox").innerHTML = showKpis.map(k => {
+      const base = k.baseline;
+      const d90 = k.d90;
+      const basePct = d90 > 0 ? Math.max(4, Math.round((base / d90) * 100)) : 4;
+      const d30Pct = d90 > 0 ? Math.round((k.d30 / d90) * 100) : 33;
+      const d60Pct = d90 > 0 ? Math.round((k.d60 / d90) * 100) : 67;
+      return `
+        <div style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:5px;">
+            <strong>${k.label}</strong>
+            <span style="color:var(--ink-2)">${base.toLocaleString()} → <strong style="color:var(--accent)">${d90.toLocaleString()} ${k.unit}</strong></span>
+          </div>
+          <div style="position:relative; height:12px; background:var(--surface-warm); border-radius:99px; overflow:hidden;">
+            <div style="position:absolute; inset:0 auto 0 0; width:100%; background:#EFE5DA;"></div>
+            <div style="position:absolute; inset:0 auto 0 0; width:${d60Pct}%; background:#D9A794;"></div>
+            <div style="position:absolute; inset:0 auto 0 0; width:${d30Pct}%; background:#CC7357;"></div>
+            <div style="position:absolute; inset:0 auto 0 0; width:${basePct}%; background:#1F1D1A;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--ink-3); margin-top:3px;">
+            <span>基準 ${base.toLocaleString()}</span>
+            <span>D30: ${k.d30.toLocaleString()}</span>
+            <span>D60: ${k.d60.toLocaleString()}</span>
+            <span>D90: ${d90.toLocaleString()}</span>
+          </div>
+        </div>`;
+    }).join("");
+
+    // Weekly Workflow
+    document.getElementById("workflowBox").innerHTML = WEEKLY_WORKFLOW.map(w => {
+      const num = parseFloat(w.hours) || 2;
+      const pct = Math.min(100, Math.round((num / 6) * 100));
+      return `
+        <div class="wf-row">
+          <strong>${w.day}</strong>
+          <span class="pill" style="background:var(--accent-soft); color:var(--accent); justify-content:center;">${w.hours}</span>
+          <div class="wf-bar-wrap"><div class="wf-bar" style="width:${pct}%"></div></div>
+          <span class="wf-focus" style="font-size:12.5px; color:var(--ink-2); text-align:right;">${w.focus}</span>
+        </div>`;
+    }).join("");
+  </script>
+</body>
+</html>
